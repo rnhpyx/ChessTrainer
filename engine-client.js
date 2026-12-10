@@ -66,7 +66,17 @@
     return new Promise(resolve => { readyWaiters.push(resolve); send('isready'); });
   }
 
-  async function search(fen, { depth = 16, movetime, elo = null, skill = 20, multiPV = 1, onInfo } = {}) {
+  // Searches run one at a time. Background evaluations (tag 'eval') give way to
+  // any other search, and a queued job whose position is stale is skipped.
+  let chain = Promise.resolve();
+  function search(fen, options = {}) {
+    if (options.tag !== 'eval' && active?.tag === 'eval') send('stop');
+    const run = chain.then(() => (options.isStale?.() ? { stale: true, bestmove: null, lines: [] } : runSearch(fen, options)));
+    chain = run.catch(() => {});
+    return run;
+  }
+
+  async function runSearch(fen, { depth = 16, movetime, elo = null, skill = 20, multiPV = 1, onInfo, tag = null } = {}) {
     await boot();
     if (active) throw new Error('Stockfish is already searching.');
     send('setoption name Threads value 1');
@@ -76,14 +86,14 @@
     if (elo != null) send(`setoption name UCI_Elo value ${elo}`);
     await waitReady();
     const result = new Promise((resolve, reject) => {
-      active = { resolve, reject, lines: new Map(), onInfo };
+      active = { resolve, reject, lines: new Map(), onInfo, tag };
     });
     send(`position fen ${fen}`);
     send(movetime ? `go movetime ${movetime}` : `go depth ${depth}`);
     return result;
   }
 
-  function stop() { if (active) send('stop'); }
+  function stop(tag) { if (active && (!tag || active.tag === tag)) send('stop'); }
   function terminate() { stop(); worker?.terminate(); worker = null; active = null; bootResolve = null; bootReject = null; }
 
   window.TrainingEngine = { search, stop, terminate };

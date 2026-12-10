@@ -15,3 +15,7 @@ The local rules library is `vendor/chess.js`, from npm package `chess.js@0.10.3`
 ## Google Fonts (web edition)
 
 When the web edition has an internet connection, `index.html` requests the DM Sans and DM Mono fonts from Google Fonts. The fonts are served by Google and are not stored in this repository or embedded in the Windows executable. If unavailable, the app uses local system font fallbacks.
+
+## Chess piece images (cburnett set)
+
+The chess piece graphics embedded in `style.css` are the "cburnett" set by [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett), taken from the [lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett) repository, where they are listed under GPLv2 or later. ChessTrainer uses them under GPL version 3, whose full text is at [`vendor/stockfish/Copying.txt`](vendor/stockfish/Copying.txt). They are not covered by this repository's MIT `LICENSE` file.

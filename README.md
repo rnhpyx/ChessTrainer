@@ -34,6 +34,10 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The browser worker and WebA
 
 - 33 study modules across foundations, tactical patterns, calculation, positional play, endgames, openings, and competition
 - Tactical positions that ask you to calculate a concrete move
+- A dark, green-board layout with player bars above and below the board, modeled on mainstream online chess sites so moving on to them feels familiar
+- A live evaluation bar beside every board (practice games, puzzles, and the lesson board) that updates after each move, so you see how a move shifts the advantage immediately instead of waiting for post-game review
+- An **Auto confirm moves** toggle: on, a move is played as soon as you make it; off (the default), the move is only previewed so you can watch the evaluation bar and points change, then confirm it (button or Enter) or try another move (Cancel or Escape)
+- A live material count for each player (pawn 1, knight 3, bishop 3, rook 5, queen 9), with captured pieces and the point difference shown next to the player who is ahead
 - Live practice feedback after each move: a fast engine grade, best alternative, and the opponent’s strongest reply with its likely consequence
 - Stockfish 19 practice with a 0–4,000 target slider in 100-point steps; level 0 makes random legal moves, low targets use a practice handicap, and targets above the engine ceiling are capped
 - Post-game review of best moves, the opponent’s strongest reply, the line actually played, and evaluation swings
