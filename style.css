@@ -225,3 +225,14 @@ h1,h2{font-family:inherit;letter-spacing:-.01em}
 body.board-blue{--sq-light:#dfe6eb;--sq-dark:#8ca5b8;--hl-light:#cfe3a2;--hl-dark:#a4c072;--pv-light:#f3c98b;--pv-dark:#d9a35a}
 .board-color{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
 .board-color select{background:#3c3a37;color:#fff;border:0;border-radius:5px;padding:6px 8px;font:inherit}
+/* Phones: sidebar becomes a bottom tab bar with every page */
+@media(max-width:760px){
+.sidebar{inset:auto 0 0 0;width:auto;height:calc(60px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);flex-direction:row;border-top:1px solid #3c3a37;background:#21201d;z-index:20}
+.sidebar .brand,.sidebar .profile,.sidebar-foot,.sidebar nav>label,.sidebar .rating,.sidebar .streak,.sidebar .nav-count,.sidebar .nav i{display:none!important}
+.sidebar nav{flex-direction:row;padding:0;width:100%;gap:0;align-items:stretch}
+.sidebar-bottom{display:contents}
+.sidebar .nav,.sidebar .nav:not(.active),.sidebar .nav.active{display:flex!important;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:60px;padding:0 2px;border-radius:0;font-size:10px!important;line-height:1.1;text-align:center;white-space:normal;color:#989795;background:none}
+.sidebar .nav.active{color:#fff;background:#2c2a27}
+.sidebar .nav>span{font-size:19px;width:auto}
+.main{margin-left:0!important;padding:0 14px calc(76px + env(safe-area-inset-bottom))!important}
+}
