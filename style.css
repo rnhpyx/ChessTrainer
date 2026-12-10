@@ -220,3 +220,8 @@ h1,h2{font-family:inherit;letter-spacing:-.01em}
 .analysis-result h3,.review-replay-head h4{font-weight:700}
 .welcome h1 em,.page-title h1 em{color:var(--green)!important;font-style:normal!important}
 .welcome h1,.page-title h1{font-weight:800}
+/* Board colours: brown (default) and blue */
+:root{--sq-light:#edd6b0;--sq-dark:#b88762;--hl-light:#f7ec74;--hl-dark:#dac34b;--pv-light:#a9c8e8;--pv-dark:#7aa3cc}
+body.board-blue{--sq-light:#dfe6eb;--sq-dark:#8ca5b8;--hl-light:#cfe3a2;--hl-dark:#a4c072;--pv-light:#f3c98b;--pv-dark:#d9a35a}
+.board-color{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.board-color select{background:#3c3a37;color:#fff;border:0;border-radius:5px;padding:6px 8px;font:inherit}
