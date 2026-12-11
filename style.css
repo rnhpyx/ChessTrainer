@@ -236,3 +236,4 @@ body.board-blue{--sq-light:#dfe6eb;--sq-dark:#8ca5b8;--hl-light:#cfe3a2;--hl-dar
 .sidebar .nav>span{font-size:19px;width:auto}
 .main{margin-left:0!important;padding:0 14px calc(76px + env(safe-area-inset-bottom))!important}
 }
+.brand-icon .piece{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center}
