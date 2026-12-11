@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.first_try.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -30,6 +30,17 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
+      # GitHub sometimes cannot find a just-uploaded Pages artifact for a few
+      # seconds ("Fetching artifact metadata failed"). Wait and retry once in
+      # the same run instead of failing.
       - name: Deploy to GitHub Pages
-        id: deployment
+        id: first_try
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying deploy
+        if: steps.first_try.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deploy to GitHub Pages
+        id: retry
+        if: steps.first_try.outcome == 'failure'
         uses: actions/deploy-pages@v4
