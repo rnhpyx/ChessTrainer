@@ -237,3 +237,23 @@ body.board-blue{--sq-light:#dfe6eb;--sq-dark:#8ca5b8;--hl-light:#cfe3a2;--hl-dar
 .main{margin-left:0!important;padding:0 14px calc(76px + env(safe-area-inset-bottom))!important}
 }
 .brand-icon .piece{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center}
+/* End-of-puzzle / end-of-game card over the board */
+.board-stage{position:relative}
+.board-result{position:absolute;top:0;bottom:0;right:0;left:calc(clamp(16px,3.6cqw,24px) + clamp(4px,1cqw,8px));display:grid;place-items:center;background:#0000005c;z-index:10;border-radius:3px;animation:resultIn .18s ease-out}
+@keyframes resultIn{from{opacity:0}}
+.board-result-card{position:relative;width:min(86%,340px);background:#262522;border-radius:10px;padding:22px 20px 18px;text-align:center;box-shadow:0 12px 40px #000a;border-top:5px solid var(--green)}
+.board-result.loss .board-result-card{border-top-color:#e46f5c}
+.board-result.draw .board-result-card{border-top-color:#989795}
+.board-result-icon{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:var(--green)}
+.board-result.loss .board-result-icon{background:#e46f5c}
+.board-result.draw .board-result-icon{background:#6b6966}
+.board-result-card small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.board-result-card h3{margin:4px 0 6px;font-size:24px;font-weight:800;color:#fff}
+.board-result-card p{margin:0 0 16px;font-size:14px;line-height:1.4;color:#c3c2c1}
+.board-result-actions{display:grid;gap:10px}
+.board-result-actions button{height:44px;font-size:15px;cursor:pointer;width:100%}
+.board-result-close{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:4px 6px}
+.board-result-close:hover{color:#fff}
+.board .square-badge{position:absolute;top:-6%;right:-6%;width:42%;height:42%;max-width:28px;max-height:28px;border-radius:50%;display:grid;place-items:center;font-size:clamp(10px,2.4cqw,16px);font-weight:900;color:#fff;z-index:5;box-shadow:0 1px 3px #0008}
+.board .square-badge.ok{background:#81b64c}
+.board .square{overflow:visible}
