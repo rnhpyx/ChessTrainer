@@ -13,6 +13,11 @@ const STOCKFISH_WASM: &[u8] = include_bytes!("../vendor/stockfish/stockfish-19-l
 const STOCKFISH_LICENSE: &[u8] = include_bytes!("../vendor/stockfish/Copying.txt");
 const CHESS_LICENSE: &[u8] = include_bytes!("../vendor/chess.js.LICENSE.txt");
 const NOTICES: &[u8] = include_bytes!("../THIRD-PARTY-NOTICES.md");
+const MANIFEST: &[u8] = include_bytes!("../manifest.webmanifest");
+const SERVICE_WORKER: &[u8] = include_bytes!("../sw.js");
+const ICON_192: &[u8] = include_bytes!("../icons/icon-192.png");
+const ICON_512: &[u8] = include_bytes!("../icons/icon-512.png");
+const ICON_MASKABLE: &[u8] = include_bytes!("../icons/icon-maskable-512.png");
 
 fn asset(path: &str) -> Option<(&'static [u8], &'static str)> {
     match path {
@@ -30,6 +35,11 @@ fn asset(path: &str) -> Option<(&'static [u8], &'static str)> {
         "/vendor/stockfish/Copying.txt" => Some((STOCKFISH_LICENSE, "text/plain; charset=utf-8")),
         "/vendor/chess.js.LICENSE.txt" => Some((CHESS_LICENSE, "text/plain; charset=utf-8")),
         "/THIRD-PARTY-NOTICES.md" => Some((NOTICES, "text/markdown; charset=utf-8")),
+        "/manifest.webmanifest" => Some((MANIFEST, "application/manifest+json")),
+        "/sw.js" => Some((SERVICE_WORKER, "text/javascript; charset=utf-8")),
+        "/icons/icon-192.png" => Some((ICON_192, "image/png")),
+        "/icons/icon-512.png" => Some((ICON_512, "image/png")),
+        "/icons/icon-maskable-512.png" => Some((ICON_MASKABLE, "image/png")),
         _ => None,
     }
 }

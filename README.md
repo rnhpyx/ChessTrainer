@@ -12,6 +12,10 @@ Each update to `main` builds the standalone Windows app automatically. Download 
 
 To check a downloaded file, compare its SHA-256 digest with the corresponding entry in `SHA256SUMS.txt`. This confirms the file matches the build artifact when the manifest is trusted. A checksum published beside a file does not by itself prove who created it; stronger publisher verification requires signed releases or build attestations.
 
+## Install on a phone or computer
+
+Open [rnhpyx.github.io/ChessTrainer](https://rnhpyx.github.io/ChessTrainer/) in Chrome or Edge. On Android, open the ⋮ menu and choose **Install and create shortcut**, then **Install**. On a computer, use the install icon in the address bar. The installed app opens full-screen with its own icon and keeps working offline after the first visit. Progress is stored on each device separately.
+
 ## Build from source
 
 With Rust installed, run:

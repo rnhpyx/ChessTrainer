@@ -255,4 +255,5 @@ $('#resetProgress').onclick=()=>{if(confirm('Reset browser-local lessons, puzzle
 $('.help').onclick=()=>alert('ChessTrainer uses a local Stockfish WebAssembly engine for play and review. Engine ratings are playing-strength settings, not your official rating.');
 $('#timeControl').onchange=()=>{state.timeControl=$('#timeControl').value;save();coach('Time control saved','This setting applies to the next game. The clock starts after White makes the first move.')};
 updateStats();syncAutoConfirm();syncBoardTheme();setupPuzzle();startClock();renderGame();requestEval('game',game.fen(),{flipped:flip});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
