@@ -261,5 +261,10 @@ $('#resetProgress').onclick=()=>{if(confirm('Reset browser-local lessons, puzzle
 $('.help').onclick=()=>alert('ChessTrainer uses a local Stockfish WebAssembly engine for play and review. Engine ratings are playing-strength settings, not your official rating.');
 $('#timeControl').onchange=()=>{state.timeControl=$('#timeControl').value;save();coach('Time control saved','This setting applies to the next game. The clock starts after White makes the first move.')};
 updateStats();syncAutoConfirm();syncBoardTheme();setupPuzzle();startClock();renderGame();requestEval('game',game.fen(),{flipped:flip});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ---- Offline status (the service worker saves the whole app, Stockfish included) ----
+async function offlineReady(){try{if(!('caches' in window))return false;let need=['app.js','vendor/stockfish/stockfish-19-lite-single.wasm'].map(f=>new URL(f,location.href).href);for(const u of need)if(!(await caches.match(u)))return false;return true}catch{return false}}
+async function updateOnlineStatus(){let pill=$('.sync');if(!pill)return;let offline=!navigator.onLine,ready=await offlineReady();pill.classList.toggle('offline',offline);pill.classList.toggle('ready',ready&&!offline);pill.innerHTML=`<i></i> ${offline?(ready?'Offline · progress saves':'Offline · progress saves on this device'):ready?'Ready offline':'Saved on this device'}`;pill.title=offline?'No internet. Lessons, puzzles, practice games and Stockfish analysis still work, and your progress is saved on this device.':ready?'Everything, including Stockfish, is saved on this device. You can keep training without internet.':'Your progress is saved on this device. Offline use is being prepared.'}
+addEventListener('online',updateOnlineStatus);addEventListener('offline',updateOnlineStatus);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(updateOnlineStatus,300));navigator.serviceWorker.ready.then(()=>setTimeout(updateOnlineStatus,1500))}
+updateOnlineStatus();
 })();

@@ -257,3 +257,7 @@ body.board-blue{--sq-light:#dfe6eb;--sq-dark:#8ca5b8;--hl-light:#cfe3a2;--hl-dar
 .board .square-badge{position:absolute;top:-6%;right:-6%;width:42%;height:42%;max-width:28px;max-height:28px;border-radius:50%;display:grid;place-items:center;font-size:clamp(10px,2.4cqw,16px);font-weight:900;color:#fff;z-index:5;box-shadow:0 1px 3px #0008}
 .board .square-badge.ok{background:#81b64c}
 .board .square{overflow:visible}
+.sync.ready{color:#c3c2c1}
+.sync.ready i{background:var(--green)}
+.sync.offline{color:#f0b35e;font-weight:700}
+.sync.offline i{background:#e6912c}

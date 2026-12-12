@@ -14,7 +14,11 @@ To check a downloaded file, compare its SHA-256 digest with the corresponding en
 
 ## Install on a phone or computer
 
-Open [rnhpyx.github.io/ChessTrainer](https://rnhpyx.github.io/ChessTrainer/) in Chrome or Edge. On Android, open the ⋮ menu and choose **Install and create shortcut**, then **Install**. On a computer, use the install icon in the address bar. The installed app opens full-screen with its own icon and keeps working offline after the first visit. Progress is stored on each device separately.
+Open [rnhpyx.github.io/ChessTrainer](https://rnhpyx.github.io/ChessTrainer/) in Chrome or Edge. On Android, open the ⋮ menu and choose **Install and create shortcut**, then **Install**. On a computer, use the install icon in the address bar. The installed app opens full-screen with its own icon. Progress is stored on each device separately.
+
+### Offline use
+
+After one visit with internet, the whole app, including the Stockfish engine, is saved on the device. Lessons, puzzles, practice games, live evaluation, move review and game review then work with no connection, and progress keeps saving. The header shows **Ready offline** once everything is saved and **Offline · progress saves** when there is no connection. On a weak connection the saved copy is used after three seconds, so the app does not hang. Updates download automatically the next time the device is online.
 
 ## Build from source
 
