@@ -6,7 +6,7 @@ ChessTrainer's own application code and content are identified in the root [`LIC
 
 This repository includes `vendor/stockfish/stockfish-19-lite-single.js` and its matching WebAssembly file from npm package `stockfish@19.0.0`. Stockfish.js packages the Stockfish chess engine for browser use. These engine files are licensed under GPL-3.0; the full license text is at [`vendor/stockfish/Copying.txt`](vendor/stockfish/Copying.txt). See [nmrugg/stockfish.js](https://github.com/nmrugg/stockfish.js) for the browser distribution and [official Stockfish](https://github.com/official-stockfish/Stockfish) for the engine project.
 
-The Stockfish engine runs as a separate Web Worker. Its code and license are not covered by this repository's MIT `LICENSE` file.
+The Stockfish engine runs as a separate Web Worker. Its code and license are not covered by this repository's MITNC-1.0 `LICENSE` file.
 
 ## chess.js 0.10.3
 
@@ -18,4 +18,4 @@ When the web edition has an internet connection, `index.html` requests the DM Sa
 
 ## Chess piece images (cburnett set)
 
-The chess piece graphics embedded in `style.css` are the "cburnett" set by [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett), taken from the [lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett) repository, where they are listed under GPLv2 or later. ChessTrainer uses them under GPL version 3, whose full text is at [`vendor/stockfish/Copying.txt`](vendor/stockfish/Copying.txt). They are not covered by this repository's MIT `LICENSE` file.
+The chess piece graphics embedded in `style.css` are the "cburnett" set by [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett), taken from the [lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett) repository, where they are listed under GPLv2 or later. ChessTrainer uses them under GPL version 3, whose full text is at [`vendor/stockfish/Copying.txt`](vendor/stockfish/Copying.txt). They are not covered by this repository's MITNC-1.0 `LICENSE` file.
